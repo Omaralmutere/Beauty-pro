@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل صالون</title>
+
+<style>
+body{
+  font-family: Arial;
+  background:#fcf6f8;
+  margin:0;
+}
+
+.page{
+  max-width:600px;
+  margin:auto;
+  padding:20px;
+}
+
+h1{
+  text-align:center;
+  color:#cfa74a;
+}
+
+.box{
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.field{
+  margin-bottom:15px;
+}
+
+label{
+  display:block;
+  margin-bottom:5px;
+}
+
+input,textarea{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #ddd;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  background:#d4af37;
+  color:white;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+}
+
+.note{
+  text-align:center;
+  margin-top:10px;
+  font-size:13px;
+  color:#777;
+}
+</style>
+
+</head>
+<body>
+
+<div class="page">
+  <h1>تسجيل صالون</h1>
+
+  <div class="box">
+
+    <div class="field">
+      <label>اسم الصالون</label>
+      <input type="text">
+    </div>
+
+    <div class="field">
+      <label>رقم الجوال</label>
+      <input type="tel">
+    </div>
+
+    <div class="field">
+      <label>وصف الصالون</label>
+      <textarea></textarea>
+    </div>
+
+    <div class="field">
+      <label>الخدمات</label>
+      <textarea placeholder="مثال: مساج - تنظيف بشرة - أظافر"></textarea>
+    </div>
+
+    <button>إرسال الطلب</button>
+
+    <p class="note">
+      سيتم مراجعة طلبك والتواصل معك
+    </p>
+
+  </div>
+</div>
+
+</body>
+</html>
