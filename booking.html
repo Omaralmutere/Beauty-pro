@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حجز موعد</title>
+  <style>
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    body{
+      font-family: Arial, sans-serif;
+      background:#fcf6f8;
+      color:#222;
+    }
+
+    .page{
+      max-width:700px;
+      margin:0 auto;
+      padding:18px 16px 30px;
+    }
+
+    .top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:18px;
+    }
+
+    .back{
+      text-decoration:none;
+      color:#b9932f;
+      font-size:15px;
+      font-weight:bold;
+    }
+
+    .brand{
+      color:#c9a43b;
+      font-weight:bold;
+      font-size:18px;
+    }
+
+    .hero{
+      background:linear-gradient(180deg,#f8e5eb 0%, #fff 100%);
+      border-radius:22px;
+      padding:24px 18px;
+      box-shadow:0 4px 14px rgba(0,0,0,0.04);
+      margin-bottom:18px;
+      text-align:center;
+    }
+
+    .hero h1{
+      font-size:28px;
+      margin-bottom:8px;
+    }
+
+    .hero p{
+      color:#666;
+      line-height:1.8;
+      font-size:14px;
+    }
+
+    .form-box{
+      background:#fff;
+      border-radius:20px;
+      padding:18px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .field{
+      margin-bottom:14px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:bold;
+      font-size:14px;
+    }
+
+    input, select, textarea{
+      width:100%;
+      padding:13px 14px;
+      border:1px solid #ead8de;
+      border-radius:12px;
+      font-size:14px;
+      background:#fff;
+      outline:none;
+    }
+
+    textarea{
+      min-height:100px;
+      resize:vertical;
+    }
+
+    .submit-btn{
+      width:100%;
+      border:none;
+      background:#d4af37;
+      color:#fff;
+      padding:14px 16px;
+      border-radius:12px;
+      font-size:16px;
+      cursor:pointer;
+      margin-top:8px;
+    }
+
+    .note{
+      color:#777;
+      font-size:13px;
+      margin-top:12px;
+      line-height:1.7;
+      text-align:center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+    <div class="top">
+      <a class="back" href="salon.html">← رجوع</a>
+      <div class="brand">Beauty Pro Spa</div>
+    </div>
+
+    <div class="hero">
+      <h1>حجز موعد</h1>
+      <p>احجزي خدمتك بسهولة، وسنقوم بتأكيد الموعد مع الصالون.</p>
+    </div>
+
+    <div class="form-box">
+      <div class="field">
+        <label>الاسم</label>
+        <input type="text" placeholder="اكتبي اسمك الكامل">
+      </div>
+
+      <div class="field">
+        <label>رقم الجوال</label>
+        <input type="tel" placeholder="05xxxxxxxx">
+      </div>
+
+      <div class="field">
+        <label>اختاري الخدمة</label>
+        <select>
+          <option>تنظيف بشرة</option>
+          <option>مساج استرخاء</option>
+          <option>عناية أظافر</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>التاريخ</label>
+        <input type="date">
+      </div>
+
+      <div class="field">
+        <label>الوقت</label>
+        <input type="time">
+      </div>
+
+      <div class="field">
+        <label>ملاحظات إضافية</label>
+        <textarea placeholder="أي تفاصيل إضافية للحجز"></textarea>
+      </div>
+
+      <button class="submit-btn">تأكيد الحجز</button>
+
+      <p class="note">
+        هذا نموذج حجز أولي. لاحقاً يمكن ربطه بواتساب أو قاعدة بيانات أو نظام دفع.
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>
