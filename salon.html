@@ -1,21 +1,237 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<title>Salon</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lavender Spa</title>
+  <style>
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    body{
+      font-family: Arial, sans-serif;
+      background:#fcf6f8;
+      color:#222;
+    }
+
+    .page{
+      padding:18px 16px 30px;
+      max-width:700px;
+      margin:0 auto;
+    }
+
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+
+    .back{
+      text-decoration:none;
+      color:#b9932f;
+      font-size:15px;
+      font-weight:bold;
+    }
+
+    .brand{
+      color:#c9a43b;
+      font-weight:bold;
+      font-size:18px;
+    }
+
+    .hero{
+      background:linear-gradient(180deg,#f8e5eb 0%, #fff 100%);
+      border-radius:22px;
+      padding:26px 18px;
+      box-shadow:0 4px 14px rgba(0,0,0,0.04);
+      margin-bottom:18px;
+      text-align:center;
+    }
+
+    .hero h1{
+      font-size:30px;
+      margin-bottom:10px;
+    }
+
+    .rating{
+      color:#b9932f;
+      font-weight:bold;
+      margin-bottom:10px;
+      font-size:18px;
+    }
+
+    .location{
+      color:#666;
+      font-size:14px;
+      margin-bottom:16px;
+    }
+
+    .desc{
+      color:#666;
+      line-height:1.8;
+      font-size:14px;
+    }
+
+    .section{
+      margin-top:18px;
+    }
+
+    .section-title{
+      font-size:22px;
+      margin-bottom:12px;
+    }
+
+    .service-card{
+      background:#fff;
+      border-radius:18px;
+      padding:16px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.05);
+      margin-bottom:12px;
+    }
+
+    .service-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:10px;
+      gap:10px;
+    }
+
+    .service-name{
+      font-size:18px;
+      font-weight:bold;
+    }
+
+    .price{
+      color:#b9932f;
+      font-weight:bold;
+      font-size:16px;
+      white-space:nowrap;
+    }
+
+    .service-desc{
+      color:#666;
+      font-size:14px;
+      line-height:1.7;
+      margin-bottom:12px;
+    }
+
+    .book-btn{
+      width:100%;
+      border:none;
+      background:#d4af37;
+      color:#fff;
+      padding:12px 14px;
+      border-radius:12px;
+      font-size:15px;
+      cursor:pointer;
+    }
+
+    .info-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:10px;
+    }
+
+    .info-box{
+      background:#fff;
+      border-radius:16px;
+      padding:16px;
+      text-align:center;
+      box-shadow:0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .info-box h3{
+      font-size:15px;
+      margin-bottom:8px;
+    }
+
+    .info-box p{
+      color:#666;
+      font-size:14px;
+    }
+
+    @media (max-width:420px){
+      .info-grid{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
 </head>
+<body>
 
-<body style="font-family:Arial; text-align:center;">
+  <div class="page">
+    <div class="top">
+      <a class="back" href="index.html">← رجوع</a>
+      <div class="brand">Beauty Pro Spa</div>
+    </div>
 
-<h1>Lavender Spa</h1>
-<p>⭐ 4.8</p>
+    <div class="hero">
+      <h1>Lavender Spa</h1>
+      <div class="rating">⭐ 4.8</div>
+      <div class="location">صالون نسائي • خدمات سبا وعناية متكاملة</div>
+      <p class="desc">
+        Lavender Spa يقدم خدمات نسائية راقية تشمل العناية بالبشرة، المساج، الأظافر،
+        وخدمات الجمال في أجواء هادئة وأنيقة.
+      </p>
+    </div>
 
-<h2>الخدمات</h2>
+    <div class="section">
+      <h2 class="section-title">الخدمات</h2>
 
-<p>تنظيف بشرة - 150 ريال</p>
-<p>مساج - 200 ريال</p>
+      <div class="service-card">
+        <div class="service-top">
+          <div class="service-name">تنظيف بشرة</div>
+          <div class="price">150 ريال</div>
+        </div>
+        <div class="service-desc">
+          جلسة تنظيف وعناية تساعد على إنعاش البشرة ومنحها مظهراً أكثر نضارة.
+        </div>
+        <button class="book-btn">احجزي الآن</button>
+      </div>
 
-<button>احجز الآن</button>
+      <div class="service-card">
+        <div class="service-top">
+          <div class="service-name">مساج استرخاء</div>
+          <div class="price">200 ريال</div>
+        </div>
+        <div class="service-desc">
+          جلسة استرخاء مخصصة لتخفيف التوتر ومنح الجسم شعوراً بالراحة والهدوء.
+        </div>
+        <button class="book-btn">احجزي الآن</button>
+      </div>
+
+      <div class="service-card">
+        <div class="service-top">
+          <div class="service-name">عناية أظافر</div>
+          <div class="price">120 ريال</div>
+        </div>
+        <div class="service-desc">
+          خدمة متكاملة للعناية بالأظافر مع لمسة أنيقة ومرتبة.
+        </div>
+        <button class="book-btn">احجزي الآن</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">معلومات إضافية</h2>
+      <div class="info-grid">
+        <div class="info-box">
+          <h3>ساعات العمل</h3>
+          <p>10 صباحاً - 11 مساءً</p>
+        </div>
+        <div class="info-box">
+          <h3>متوسط التقييم</h3>
+          <p>4.8 من 5</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
 </body>
 </html>
