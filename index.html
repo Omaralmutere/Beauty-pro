@@ -1,144 +1,361 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<title>Beauty Pro Spa</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beauty Pro Spa</title>
+  <style>
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
 
-<style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#fcf6f8;
+      color:#222;
+    }
 
-body{
-margin:0;
-font-family:Arial;
-background:#fff6f8;
-}
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
 
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:20px 40px;
-background:white;
-box-shadow:0 2px 10px rgba(0,0,0,0.05);
-}
+    .topbar{
+      background:#fff;
+      padding:14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
 
-.logo{
-font-size:28px;
-font-weight:bold;
-color:#d4af37;
-}
+    .menu-btn{
+      font-size:24px;
+      background:none;
+      border:none;
+      cursor:pointer;
+      color:#b9932f;
+    }
 
-.search{
-width:40%;
-padding:10px;
-border-radius:8px;
-border:1px solid #ddd;
-}
+    .logo{
+      font-size:22px;
+      font-weight:bold;
+      color:#c9a43b;
+    }
 
-.sidebar{
-position:fixed;
-left:0;
-top:0;
-width:220px;
-height:100%;
-background:white;
-box-shadow:2px 0 10px rgba(0,0,0,0.05);
-padding-top:80px;
-}
+    .search-btn{
+      font-size:20px;
+      background:none;
+      border:none;
+      cursor:pointer;
+      color:#b9932f;
+    }
 
-.sidebar a{
-display:block;
-padding:15px 25px;
-text-decoration:none;
-color:#333;
-}
+    .sidebar{
+      position:fixed;
+      top:0;
+      right:-260px;
+      width:260px;
+      height:100%;
+      background:#fff;
+      box-shadow:-4px 0 15px rgba(0,0,0,0.08);
+      transition:0.3s;
+      z-index:2000;
+      padding:24px 18px;
+    }
 
-.sidebar a:hover{
-background:#f7dde2;
-}
+    .sidebar.open{
+      right:0;
+    }
 
-.main{
-margin-left:240px;
-padding:40px;
-}
+    .sidebar-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:24px;
+    }
 
-.card{
-display:inline-block;
-width:220px;
-background:white;
-padding:20px;
-margin:15px;
-border-radius:12px;
-box-shadow:0 0 10px rgba(0,0,0,0.05);
-text-align:center;
-}
+    .sidebar-title{
+      font-size:20px;
+      font-weight:bold;
+      color:#c9a43b;
+    }
 
-button{
-background:#d4af37;
-color:white;
-border:none;
-padding:10px 20px;
-border-radius:8px;
-cursor:pointer;
-}
+    .close-btn{
+      background:none;
+      border:none;
+      font-size:26px;
+      cursor:pointer;
+      color:#999;
+    }
 
-</style>
+    .sidebar a{
+      display:block;
+      padding:14px 10px;
+      border-bottom:1px solid #f2e7eb;
+      font-size:16px;
+    }
 
+    .overlay{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.25);
+      z-index:1500;
+    }
+
+    .overlay.show{
+      display:block;
+    }
+
+    .hero{
+      padding:24px 16px 14px;
+    }
+
+    .hero-box{
+      background:linear-gradient(180deg,#f8e5eb 0%, #fdf7f9 100%);
+      border-radius:20px;
+      padding:22px 18px;
+      text-align:center;
+      box-shadow:0 4px 14px rgba(0,0,0,0.04);
+    }
+
+    .hero-box h1{
+      font-size:28px;
+      color:#c9a43b;
+      margin-bottom:10px;
+    }
+
+    .hero-box p{
+      color:#666;
+      font-size:14px;
+      line-height:1.7;
+      margin-bottom:16px;
+    }
+
+    .search-bar{
+      width:100%;
+      padding:13px 14px;
+      border:1px solid #ead8de;
+      border-radius:12px;
+      font-size:14px;
+      background:#fff;
+      outline:none;
+    }
+
+    .section{
+      padding:8px 16px 20px;
+    }
+
+    .section-title{
+      font-size:22px;
+      margin-bottom:14px;
+      color:#222;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:18px;
+      padding:18px 14px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.05);
+      text-align:center;
+    }
+
+    .card h3{
+      font-size:20px;
+      margin-bottom:8px;
+    }
+
+    .card p{
+      color:#666;
+      font-size:14px;
+      margin-bottom:12px;
+      line-height:1.6;
+    }
+
+    .rating{
+      color:#b9932f;
+      font-weight:bold;
+      margin-bottom:12px;
+    }
+
+    .btn{
+      display:inline-block;
+      background:#d4af37;
+      color:#fff;
+      padding:10px 16px;
+      border-radius:10px;
+      font-size:14px;
+      border:none;
+      cursor:pointer;
+    }
+
+    .wide-card{
+      grid-column:1 / -1;
+    }
+
+    .mini-categories{
+      display:flex;
+      gap:10px;
+      overflow:auto;
+      padding-bottom:4px;
+      scrollbar-width:none;
+    }
+
+    .mini-categories::-webkit-scrollbar{
+      display:none;
+    }
+
+    .chip{
+      white-space:nowrap;
+      background:#fff;
+      border:1px solid #f0dfe5;
+      padding:10px 14px;
+      border-radius:999px;
+      font-size:14px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .bottom-space{
+      height:24px;
+    }
+
+    @media (max-width: 380px){
+      .cards{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
-<div class="logo">Beauty Pro Spa</div>
-<input class="search" placeholder="ابحثي عن صالون أو خدمة">
-</header>
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
 
-<div class="sidebar">
-<a href="#">الصالونات</a>
-<a href="#">الخريطة</a>
-<a href="#">الخدمات</a>
-<a href="#">المتجر</a>
-<a href="#">منتجات السبا</a>
-<a href="#">سجل صالونك</a>
-<a href="#">تواصل معنا</a>
-</div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title">Beauty Pro Spa</div>
+      <button class="close-btn" onclick="closeSidebar()">×</button>
+    </div>
 
-<div class="main">
+    <a href="#">الصالونات</a>
+    <a href="#">الخريطة</a>
+    <a href="#">الخدمات</a>
+    <a href="#">المتجر</a>
+    <a href="#">منتجات السبا</a>
+    <a href="#">سجل صالونك</a>
+    <a href="#">تواصل معنا</a>
+  </aside>
 
-<h2>أفضل الصالونات</h2>
+  <header class="topbar">
+    <button class="menu-btn" onclick="openSidebar()">☰</button>
+    <div class="logo">Beauty Pro Spa</div>
+    <button class="search-btn">⌕</button>
+  </header>
 
-<div class="card">
-<h3>Lavender Spa</h3>
-<p>⭐ 4.8</p>
-<a href="salon.html"><button>عرض الصالون</button></a>
-</div>
+  <section class="hero">
+    <div class="hero-box">
+      <h1>Beauty Pro Spa</h1>
+      <p>منصة نسائية تجمع الصالونات والخدمات ومنتجات الجمال والسبا في مكان واحد.</p>
+      <input class="search-bar" type="text" placeholder="ابحثي عن صالون أو خدمة" />
+    </div>
+  </section>
 
-<div class="card">
-<h3>Queen Beauty</h3>
-<p>⭐ 4.6</p>
-<a href="salon.html"><button>عرض الصالون</button></a>
-</div>
+  <section class="section">
+    <h2 class="section-title">التصنيفات</h2>
+    <div class="mini-categories">
+      <div class="chip">صالونات</div>
+      <div class="chip">أظافر</div>
+      <div class="chip">مكياج</div>
+      <div class="chip">عناية بالبشرة</div>
+      <div class="chip">مساج</div>
+      <div class="chip">منتجات السبا</div>
+    </div>
+  </section>
 
-<div class="card">
-<h3>Royal Spa</h3>
-<p>⭐ 4.9</p>
-<butt
-</div>
-<a href="salon.html"><button>عرض الصالون</button></a>
-<h2>منتجات التجميل</h2>
+  <section class="section">
+    <h2 class="section-title">أفضل الصالونات</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Lavender Spa</h3>
+        <div class="rating">⭐ 4.8</div>
+        <p>خدمات عناية ومكياج وسبا نسائي.</p>
+        <a href="salon.html" class="btn">عرض الصالون</a>
+      </div>
 
-<div class="card">
-<h3>Glow Serum</h3>
-<p>120 SAR</p>
-<button>شراء</button>
-</div>
+      <div class="card">
+        <h3>Queen Beauty</h3>
+        <div class="rating">⭐ 4.6</div>
+        <p>عناية شعر وبشرة وخدمات نسائية.</p>
+        <a href="salon.html" class="btn">عرض الصالون</a>
+      </div>
 
-<div class="card">
-<h3>Face Cream</h3>
-<p>110 SAR</p>
-<button>شراء</button>
-</div>
+      <div class="card wide-card">
+        <h3>Royal Spa</h3>
+        <div class="rating">⭐ 4.9</div>
+        <p>سبا فاخر وخدمات استرخاء وعناية متكاملة.</p>
+        <a href="salon.html" class="btn">عرض الصالون</a>
+      </div>
+    </div>
+  </section>
 
-</div>
+  <section class="section">
+    <h2 class="section-title">منتجات التجميل</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Glow Serum</h3>
+        <p>120 SAR</p>
+        <button class="btn">شراء</button>
+      </div>
+
+      <div class="card">
+        <h3>Face Cream</h3>
+        <p>110 SAR</p>
+        <button class="btn">شراء</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">منتجات السبا</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Massage Oil</h3>
+        <p>85 SAR</p>
+        <button class="btn">شراء</button>
+      </div>
+
+      <div class="card">
+        <h3>Spa Cream</h3>
+        <p>95 SAR</p>
+        <button class="btn">شراء</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="bottom-space"></div>
+
+  <script>
+    function openSidebar() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('overlay').classList.add('show');
+    }
+
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('show');
+    }
+  </script>
 
 </body>
 </html>
