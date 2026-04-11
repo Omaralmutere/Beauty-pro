@@ -2,41 +2,74 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8">
-<title>Beauty Pro</title>
+<title>Beauty Pro Spa</title>
 
 <style>
 
 body{
-font-family: Arial;
-background:#fff5f7;
 margin:0;
-text-align:center;
+font-family:Arial;
+background:#fff6f8;
 }
 
 header{
-background:#f9dce3;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#d4af37;
+}
+
+.search{
+width:40%;
+padding:10px;
+border-radius:8px;
+border:1px solid #ddd;
+}
+
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:220px;
+height:100%;
+background:white;
+box-shadow:2px 0 10px rgba(0,0,0,0.05);
+padding-top:80px;
+}
+
+.sidebar a{
+display:block;
+padding:15px 25px;
+text-decoration:none;
+color:#333;
+}
+
+.sidebar a:hover{
+background:#f7dde2;
+}
+
+.main{
+margin-left:240px;
 padding:40px;
 }
 
-h1{
-color:#d4af37;
-font-size:45px;
-}
-
-.products{
-display:flex;
-justify-content:center;
-gap:30px;
-margin-top:40px;
-flex-wrap:wrap;
-}
-
 .card{
+display:inline-block;
+width:220px;
 background:white;
 padding:20px;
-border-radius:15px;
-width:200px;
-box-shadow:0 0 10px rgba(0,0,0,0.1);
+margin:15px;
+border-radius:12px;
+box-shadow:0 0 10px rgba(0,0,0,0.05);
+text-align:center;
 }
 
 button{
@@ -44,7 +77,7 @@ background:#d4af37;
 color:white;
 border:none;
 padding:10px 20px;
-border-radius:10px;
+border-radius:8px;
 cursor:pointer;
 }
 
@@ -55,27 +88,53 @@ cursor:pointer;
 <body>
 
 <header>
-<h1>Beauty Pro</h1>
-<p>منتجات العناية النسائية الفاخرة</p>
+<div class="logo">Beauty Pro Spa</div>
+<input class="search" placeholder="ابحثي عن صالون أو خدمة">
 </header>
 
-<div class="products">
+<div class="sidebar">
+<a href="#">الصالونات</a>
+<a href="#">الخريطة</a>
+<a href="#">الخدمات</a>
+<a href="#">المتجر</a>
+<a href="#">منتجات السبا</a>
+<a href="#">سجل صالونك</a>
+<a href="#">تواصل معنا</a>
+</div>
+
+<div class="main">
+
+<h2>أفضل الصالونات</h2>
 
 <div class="card">
-<h3>كريم ترطيب</h3>
-<p>ترطيب عميق للبشرة</p>
+<h3>Lavender Spa</h3>
+<p>⭐ 4.8</p>
+<button>عرض الصالون</button>
+</div>
+
+<div class="card">
+<h3>Queen Beauty</h3>
+<p>⭐ 4.6</p>
+<button>عرض الصالون</button>
+</div>
+
+<div class="card">
+<h3>Royal Spa</h3>
+<p>⭐ 4.9</p>
+<button>عرض الصالون</button>
+</div>
+
+<h2>منتجات التجميل</h2>
+
+<div class="card">
+<h3>Glow Serum</h3>
+<p>120 SAR</p>
 <button>شراء</button>
 </div>
 
 <div class="card">
-<h3>سيروم فيتامين C</h3>
-<p>تفتيح وإشراقة للبشرة</p>
-<button>شراء</button>
-</div>
-
-<div class="card">
-<h3>غسول الوجه</h3>
-<p>تنظيف لطيف للبشرة</p>
+<h3>Face Cream</h3>
+<p>110 SAR</p>
 <button>شراء</button>
 </div>
 
